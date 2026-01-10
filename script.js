@@ -325,3 +325,29 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 console.log('🚀 Evoluuo - Landing Page carregada com sucesso!');
+
+// Funcionalidade "Ler Mais" na História
+const btnLerMais = document.getElementById('btn-ler-mais');
+const textoHistoria = document.getElementById('historia-texto');
+
+if (btnLerMais && textoHistoria) {
+    btnLerMais.addEventListener('click', () => {
+        // Alterna entre as classes collapsed e expanded
+        const estaFechado = textoHistoria.classList.contains('collapsed');
+        
+        if (estaFechado) {
+            // Abrir
+            textoHistoria.classList.remove('collapsed');
+            textoHistoria.classList.add('expanded');
+            btnLerMais.innerHTML = 'Ler menos <i class="fa-solid fa-chevron-up"></i>';
+        } else {
+            // Fechar
+            textoHistoria.classList.remove('expanded');
+            textoHistoria.classList.add('collapsed');
+            btnLerMais.innerHTML = 'Ler história completa <i class="fa-solid fa-chevron-down"></i>';
+            
+            // Opcional: Rolar suavemente de volta para o topo do texto ao fechar
+            // document.getElementById('historia').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
